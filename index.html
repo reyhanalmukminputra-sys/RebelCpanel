@@ -1,0 +1,166 @@
+here<!DOCTYPE html><html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DavZ Hosting</title><style>
+body{margin:0;font-family:Arial;background:#eaf6f7}
+
+/* NAV */
+nav{display:flex;justify-content:space-between;padding:15px;background:#cfe9ea;font-weight:bold;}
+nav a{margin:0 10px;text-decoration:none;color:#0f8c90;}
+
+/* HERO */
+.hero{text-align:center;padding:50px;background:#dff3f4;}
+
+.section{padding:20px;text-align:center;}
+
+.btn{background:#1fb4bb;padding:10px 20px;border:none;color:white;border-radius:8px;cursor:pointer;}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px;padding:20px;}
+
+.box{background:white;padding:15px;border-radius:10px;box-shadow:0 3px 8px rgba(0,0,0,0.1);}
+
+.card{background:white;border-radius:12px;overflow:hidden;box-shadow:0 4px 10px rgba(0,0,0,0.1);transition:0.3s;}
+.card:hover{transform:scale(1.05);}
+.card img{width:100%;height:120px;object-fit:contain;padding:10px;}
+.card-body{padding:10px;}
+.card p{font-size:12px;white-space:pre-line;}
+
+.modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.6);justify-content:center;align-items:center;}
+.box-form{background:white;padding:20px;border-radius:10px;width:300px;}
+input{width:100%;padding:10px;margin:5px 0;border-radius:6px;border:1px solid #ccc;}
+</style></head><body><!-- NAV --><nav>
+<div>🚀 DavZ Hosting</div>
+<div>
+<a href="#">Beranda</a>
+<a href="#produk">Produk</a>
+<a href="#kontak">Kontak</a>
+</div>
+</nav><!-- HERO --><div class="hero">
+<h1>Server Hosting Terbaik</h1>
+<p>Sahabat andalan untuk hosting panel, bot WhatsApp, dan server game terbaik untuk Anda.</p>
+<button class="btn" onclick="scrollToProduk()">🔥 Order Sekarang</button>
+</div><!-- SUPPORT --><div class="section">
+<h2>Hosting Kami Mendukung</h2>
+<div class="grid">
+<div class="box">🤖 Bot WhatsApp</div>
+<div class="box">🎮 Minecraft</div>
+<div class="box">🚗 GTA RP</div>
+<div class="box">🌍 Terraria</div>
+</div>
+</div><!-- FITUR --><div class="section">
+<h2>Fitur Unggulan</h2>
+<div class="grid">
+<div class="box">🛡 Anti DDoS</div>
+<div class="box">⚡ 99.9% Uptime</div>
+<div class="box">💬 Support Fast</div>
+<div class="box">💾 SSD Cepat</div>
+<div class="box">🚀 Instant Setup</div>
+<div class="box">✅ Garansi</div>
+</div>
+</div><!-- PRODUK --><div class="section" id="produk">
+<h2>Produk Kami</h2>
+<div class="grid" id="list"></div>
+</div><!-- KONTAK --><footer id="kontak" class="section">
+<p>📞 WhatsApp: 6282323053219</p>
+</footer><!-- POPUP --><div class="modal" id="popup">
+<div class="box-form">
+<h3 id="judul"></h3>
+<input id="nama" placeholder="Nama">
+<input id="jumlah" type="number" placeholder="Jumlah">
+<button class="btn" onclick="kirim()">Kirim Order</button>
+<button class="btn" onclick="tutup()">Batal</button>
+</div>
+</div><script>
+
+const nomor="6281927901322"
+const icon="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pterodactyl/pterodactyl-original.svg"
+
+const produk=[
+{nama:"📦 Panel 1GB",harga:1500,jenis:"panel",img:icon,desk:"✨ RAM 1GB\n💾 Disk 1GB\n⚡ CPU 40%"},
+{nama:"📦 Panel 2GB",harga:2500,jenis:"panel",img:icon,desk:"✨ RAM 2GB\n💾 Disk 2GB\n⚡ CPU 60%"},
+{nama:"📦 Panel 3GB",harga:3500,jenis:"panel",img:icon,desk:"✨ RAM 3GB\n💾 Disk 3GB\n⚡ CPU 80%"},
+{nama:"📦 Panel 4GB",harga:4500,jenis:"panel",img:icon,desk:"✨ RAM 4GB\n💾 Disk 4GB\n⚡ CPU 100%"},
+{nama:"📦 Panel 5GB",harga:5500,jenis:"panel",img:icon,desk:"✨ RAM 5GB\n💾 Disk 5GB\n⚡ CPU 120%"},
+{nama:"📦 Panel 6GB",harga:6500,jenis:"panel",img:icon,desk:"✨ RAM 6GB\n💾 Disk 6GB\n⚡ CPU 140%"},
+{nama:"📦 Panel 7GB",harga:7500,jenis:"panel",img:icon,desk:"✨ RAM 7GB\n💾 Disk 7GB\n⚡ CPU 160%"},
+{nama:"📦 Panel 8GB",harga:8500,jenis:"panel",img:icon,desk:"✨ RAM 8GB\n💾 Disk 8GB\n⚡ CPU 180%"},
+{nama:"📦 Panel 9GB",harga:9500,jenis:"panel",img:icon,desk:"✨ RAM 9GB\n💾 Disk 9GB\n⚡ CPU 200%"},
+{nama:"📦 Panel 10GB",harga:10500,jenis:"panel",img:icon,desk:"✨ RAM 10GB\n💾 Disk 10GB\n⚡ CPU 220%"},
+{nama:"🔥 Panel Unlimited",harga:13000,jenis:"panel",img:icon,desk:"♾ RAM Unlimited\n💾 Disk Unlimited\n⚡ CPU Unlimited\n🚀 Bebas pakai sepuasnya"},
+{nama:"💼 Reseller",harga:10000,jenis:"role",img:icon,desk:"💰 Bisa jual panel\n📈 Ambil keuntungan\n⚡ Pakai sendiri"},
+{nama:"👑 Owner",harga:15000,jenis:"role",img:icon,desk:"🚀 Jual bebas\n👥 Open reseller\n💼 Kontrol penuh"},
+{nama:"🔥 CEO",harga:20000,jenis:"role",img:icon,desk:"💎 Full akses\n🚀 Jual & pakai bebas\n👑 Semua hak"}
+]
+
+let pilih=null
+
+function render(){
+let html=""
+produk.forEach(p=>{
+html+=`
+<div class="card">
+<img src="${p.img}">
+<div class="card-body">
+<h4>${p.nama}</h4>
+<p>${p.desk}</p>
+<p><b>Rp ${p.harga}</b></p>
+<button class="btn" onclick="order('${p.nama}',${p.harga},'${p.jenis}')">Order</button>
+</div>
+</div>`
+})
+document.getElementById("list").innerHTML=html
+}
+render()
+
+function order(nama,harga,jenis){
+pilih={nama,harga,jenis}
+document.getElementById("judul").innerText=nama
+document.getElementById("popup").style.display="flex"
+
+if(jenis==="role"){
+document.getElementById("jumlah").style.display="none"
+}else{
+document.getElementById("jumlah").style.display="block"
+}
+}
+
+function tutup(){
+document.getElementById("popup").style.display="none"
+}
+
+function kirim(){
+let nama=document.getElementById("nama").value
+let jumlah=document.getElementById("jumlah").value||1
+
+let total=pilih.harga*(pilih.jenis==="panel"?jumlah:1)
+
+let teks=`╭━━━〔 🔥 DAVZ HOSTING ORDER 🔥 〕━━━╮
+
+📦 Produk   : ${pilih.nama}
+💰 Harga    : Rp ${pilih.harga}
+👤 Nama     : ${nama}
+📊 Jumlah   : ${pilih.jenis==="panel"?jumlah:"-"}
+
+💵 Total    : Rp ${total}
+
+⚡ Server   : DavZ Hosting
+🛡 Garansi  : Replace jika error
+📡 Status   : Server stabil & fast
+
+💳 Pembayaran : DANA / QRIS
+
+🚀 Panel akan dibuat setelah pembayaran berhasil (estimasi 1-5 menit).
+
+🙏 Terima kasih sudah order di DavZ Hosting
+╰━━━━━━━━━━━━━━━━━━━━━━╯`
+
+window.open(`https://wa.me/${nomor}?text=${encodeURIComponent(teks)}`)
+}
+
+function scrollToProduk(){
+document.getElementById("produk").scrollIntoView({behavior:"smooth"})
+}
+
+</script></body>
+                     </html>
